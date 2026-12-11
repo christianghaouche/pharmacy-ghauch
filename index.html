@@ -110,6 +110,18 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--mu);border-top:1px solid v
   </form>
 </section>
 
+<section id="track" style="display:none">
+  <h2 data-i="trT"></h2>
+  <form id="tf">
+    <div class="two">
+      <label><span data-i="trO"></span><input name="no" required placeholder="GH-..."></label>
+      <label><span data-i="trW"></span><input name="w" required placeholder="+1 ..."></label>
+    </div>
+    <button class="btn" type="submit" data-i="trB"></button>
+    <div id="tout" style="font-weight:600;color:var(--g)"></div>
+  </form>
+</section>
+
 <section>
   <h2 data-i="faqT"></h2>
   <details><summary data-i="q1"></summary><p data-i="a1"></p></details>
@@ -128,6 +140,7 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--mu);border-top:1px solid v
 <script>
 // ===== EDIT THESE =====
 var WHATSAPP = "9613797701";                     // pharmacy WhatsApp number, digits only, with country code
+var API_URL  = "https://spill-astronaut-stimulate.ngrok-free.dev";                            // public address of the order server (no trailing slash). Empty = WhatsApp-only mode
 // ======================
 
 var T = {
@@ -152,7 +165,9 @@ fRx:"Prescription",rx1:"Not a prescription medicine",rx2:"I will send the prescr
 fPay:"Preferred payment",fOk:"My relative agrees to share their name, phone and prescription with Pharmacy Ghauch to prepare this order.",
 warn:"Prescription medicines are handed over only after our pharmacist verifies a valid prescription. Narcotic and controlled medicines are dispensed in Lebanon only, in person, with the original prescription.",
 send:"Send order on WhatsApp",fNote:"This opens WhatsApp with your order ready to send. You can attach the prescription photo in the chat.",
-msg:"Opening WhatsApp...",
+msg:"Sending your order...",okOrd:"Order received. Your order number:",waBtn:"Continue on WhatsApp",
+trT:"Track your order",trO:"Order number",trW:"Your WhatsApp number",trB:"Check status",trNF:"Order not found. Check the number and WhatsApp.",trNA:"Tracking is not available right now.",
+st_new:"Received. Our pharmacist is reviewing it.",st_quoted:"Price sent on WhatsApp. Waiting for your payment.",st_paid:"Payment confirmed. We are preparing your order.",st_ready:"Ready for collection at the pharmacy.",st_collected:"Collected.",st_cancelled:"Cancelled.",
 faqT:"Questions",
 q1:"Do I need a prescription?",a1:"For prescription-only medicines, yes. Send a clear photo of the prescription on WhatsApp and our pharmacist will verify it.",
 q2:"How does collection work?",a2:"When the order is ready and paid, we send you a pickup code. The collector shows the code and an ID at the pharmacy counter and our pharmacist hands over the order.",
@@ -181,7 +196,9 @@ fRx:"Ordonnance",rx1:"Pas un médicament sur ordonnance",rx2:"J'enverrai la phot
 fPay:"Paiement préféré",fOk:"Mon proche accepte de partager son nom, son téléphone et son ordonnance avec Pharmacy Ghauch pour préparer cette commande.",
 warn:"Les médicaments sur ordonnance ne sont remis qu'après vérification d'une ordonnance valide par notre pharmacien. Les stupéfiants et médicaments contrôlés sont délivrés uniquement au Liban, en personne, avec l'ordonnance originale.",
 send:"Envoyer la commande sur WhatsApp",fNote:"WhatsApp s'ouvre avec votre commande prête à envoyer. Vous pouvez joindre la photo de l'ordonnance dans la conversation.",
-msg:"Ouverture de WhatsApp...",
+msg:"Envoi de votre commande...",okOrd:"Commande reçue. Votre numéro de commande :",waBtn:"Continuer sur WhatsApp",
+trT:"Suivre votre commande",trO:"Numéro de commande",trW:"Votre numéro WhatsApp",trB:"Vérifier le statut",trNF:"Commande introuvable. Vérifiez le numéro et le WhatsApp.",trNA:"Le suivi n'est pas disponible pour le moment.",
+st_new:"Reçue. Notre pharmacien l'examine.",st_quoted:"Prix envoyé sur WhatsApp. En attente de votre paiement.",st_paid:"Paiement confirmé. Nous préparons votre commande.",st_ready:"Prête à être retirée à la pharmacie.",st_collected:"Retirée.",st_cancelled:"Annulée.",
 faqT:"Questions",
 q1:"Ai-je besoin d'une ordonnance ?",a1:"Pour les médicaments sur ordonnance, oui. Envoyez une photo nette sur WhatsApp, notre pharmacien la vérifiera.",
 q2:"Comment se passe le retrait ?",a2:"Quand la commande est prête et payée, nous vous envoyons un code de retrait. La personne présente le code et une pièce d'identité au comptoir et notre pharmacien lui remet la commande.",
@@ -210,7 +227,9 @@ fRx:"الوصفة الطبية",rx1:"ليس دواءً بوصفة",rx2:"سأرس
 fPay:"طريقة الدفع المفضلة",fOk:"يوافق قريبي على مشاركة اسمه وهاتفه ووصفته مع صيدلية غوش لتحضير هذا الطلب.",
 warn:"لا تُسلَّم الأدوية التي تتطلب وصفة إلا بعد أن يتحقق الصيدلاني من وصفة صالحة. تُصرف المخدرات والأدوية الخاضعة للرقابة في لبنان فقط وبشكل شخصي مع الوصفة الأصلية.",
 send:"أرسل الطلب عبر واتساب",fNote:"سيفتح واتساب والطلب جاهز للإرسال. يمكنك إرفاق صورة الوصفة في المحادثة.",
-msg:"جارٍ فتح واتساب...",
+msg:"جارٍ إرسال طلبك...",okOrd:"تم استلام الطلب. رقم طلبك:",waBtn:"المتابعة على واتساب",
+trT:"تتبّع طلبك",trO:"رقم الطلب",trW:"رقم واتساب الخاص بك",trB:"تحقق من الحالة",trNF:"لم يتم العثور على الطلب. تحقق من الرقم وواتساب.",trNA:"التتبع غير متاح حالياً.",
+st_new:"تم الاستلام. الصيدلاني يراجعه.",st_quoted:"أُرسل السعر على واتساب. بانتظار الدفع.",st_paid:"تم تأكيد الدفع. نحضّر طلبك.",st_ready:"جاهز للاستلام من الصيدلية.",st_collected:"تم الاستلام.",st_cancelled:"ملغى.",
 faqT:"أسئلة",
 q1:"هل أحتاج وصفة طبية؟",a1:"للأدوية التي تتطلب وصفة نعم. أرسل صورة واضحة على واتساب وسيتحقق منها الصيدلاني.",
 q2:"كيف يتم الاستلام؟",a2:"عندما يصبح الطلب جاهزاً ومدفوعاً نرسل لكم رمز استلام. يُبرز المستلم الرمز وهويته عند الصيدلية ويسلّمه الصيدلاني الطلب.",
@@ -241,8 +260,39 @@ document.getElementById("f").addEventListener("submit",function(ev){
     "Collector: "+opt("col")+(v("cn")?" - "+v("cn"):"")+"\n\n"+
     "Medicines: "+v("med")+"\nPrescription: "+opt("rx")+"\nPayment: "+v("pay")+"\n"+
     "Relative consent to share data: YES";
-  document.getElementById("msg").textContent=T[cur].msg;
-  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text),"_blank");
+  submitOrder(f,v,text);
+});
+
+var COL={col1:"Relative in person",col2:"Person named by relative",col3:"Courier booked by sender or relative"};
+var RXM={rx1:"Not a prescription medicine",rx2:"Prescription photo to be sent on WhatsApp",rx3:"Prescription already on file"};
+function waUrl(t){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t);}
+async function submitOrder(f,v,text){
+  var m=document.getElementById("msg"); m.textContent=T[cur].msg;
+  if(!API_URL){ window.open(waUrl(text),"_blank"); return; }
+  try{
+    var r=await fetch(API_URL+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json","ngrok-skip-browser-warning":"1"},body:JSON.stringify({
+      sender_name:v("sn"),sender_country:v("sc"),sender_whatsapp:v("sw"),relative_name:v("rn"),relative_phone:v("rp"),
+      collector_type:COL[f.elements.col.value],collector_info:v("cn"),medicines:v("med"),rx_status:RXM[f.elements.rx.value],
+      payment_method:v("pay"),relative_consent:document.getElementById("ok").checked})});
+    if(!r.ok) throw new Error("http "+r.status);
+    var j=await r.json();
+    var url=waUrl("Order "+j.order_no+" - Pharmacy Ghauch\n"+text);
+    m.textContent=T[cur].okOrd+" "+j.order_no;
+    var a=document.createElement("a"); a.href=url; a.target="_blank"; a.rel="noopener"; a.className="btn"; a.textContent=T[cur].waBtn;
+    m.appendChild(document.createElement("br")); m.appendChild(a);
+    window.open(url,"_blank"); f.reset();
+  }catch(e){ window.open(waUrl(text),"_blank"); }
+}
+
+if(API_URL){ document.getElementById("track").style.display="block"; }
+document.getElementById("tf").addEventListener("submit",async function(ev){
+  ev.preventDefault(); var f=ev.target, out=document.getElementById("tout");
+  try{
+    var r=await fetch(API_URL+"/api/status",{method:"POST",headers:{"Content-Type":"application/json","ngrok-skip-browser-warning":"1"},body:JSON.stringify({order_no:f.elements.no.value.trim(),whatsapp:f.elements.w.value.trim()})});
+    if(r.status===404){ out.textContent=T[cur].trNF; return; }
+    if(!r.ok) throw new Error("http "+r.status);
+    var j=await r.json(); out.textContent=T[cur]["st_"+j.status]||j.status;
+  }catch(e){ out.textContent=T[cur].trNA; }
 });
 </script>
 </body>
