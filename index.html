@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pharmacy Ghauch | Pay From Abroad, Family Collects in Lebanon</title>
 <meta name="description" content="Pay for medicine from anywhere in the world and your family collects it at Pharmacy Ghauch in Lebanon.">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pharmacy Ghauch | Pay From Abroad, Family Collects in Lebanon">
+<meta property="og:description" content="A licensed pharmacist prepares your family's medicine. You pay from abroad and they collect it at the pharmacy.">
+<meta property="og:url" content="https://christianghaouche.github.io/pharmacy-ghauch/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
 :root{--g:#0f766e;--gd:#0f3d3a;--bg:#f7faf9;--card:#fff;--tx:#17302e;--mu:#5b706d;--ln:#d7e3e1;--ac:#f59e0b}
@@ -41,6 +46,11 @@ details{background:var(--card);border:1px solid var(--ln);border-radius:10px;pad
 summary{cursor:pointer;font-weight:600}
 footer{padding:26px 0 40px;font-size:13px;color:var(--mu);border-top:1px solid var(--ln);margin-top:20px}
 #msg{font-size:14px;color:var(--g);font-weight:600}
+.wa-float{position:fixed;inset-inline-end:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:50}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+.contact{text-align:center;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:26px 18px}
+.contact p{color:var(--mu);margin:0 0 16px}
+footer a{color:var(--g)}
 </style>
 </head>
 <body>
@@ -110,6 +120,14 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--mu);border-top:1px solid v
   </form>
 </section>
 
+<section>
+  <div class="contact">
+    <h2 data-i="ctT"></h2>
+    <p data-i="ctD"></p>
+    <a class="btn" id="ctA" target="_blank" rel="noopener" data-i="ctB"></a>
+  </div>
+</section>
+
 <section id="track" style="display:none">
   <h2 data-i="trT"></h2>
   <form id="tf">
@@ -132,10 +150,11 @@ footer{padding:26px 0 40px;font-size:13px;color:var(--mu);border-top:1px solid v
 </section>
 
 <footer>
-  <div>Pharmacy Ghauch</div>
+  <div>Pharmacy Ghauch · <a href="privacy.html" data-i="pvL"></a></div>
   <div data-i="priv"></div>
 </footer>
 </div>
+<a class="wa-float" id="waF" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.6 3 11c0 2 .8 3.8 2.2 5.2L4 21l5-1.6c.9.3 1.9.4 3 .4 5 0 9-3.6 9-8s-4-8-9-8z"/></svg></a>
 
 <script>
 // ===== EDIT THESE =====
@@ -165,7 +184,7 @@ fRx:"Prescription",rx1:"Not a prescription medicine",rx2:"I will send the prescr
 fPay:"Preferred payment",fOk:"My relative agrees to share their name, phone and prescription with Pharmacy Ghauch to prepare this order.",
 warn:"Prescription medicines are handed over only after our pharmacist verifies a valid prescription. Narcotic and controlled medicines are dispensed in Lebanon only, in person, with the original prescription.",
 send:"Send order on WhatsApp",fNote:"This opens WhatsApp with your order ready to send. You can attach the prescription photo in the chat.",
-msg:"Sending your order...",okOrd:"Order received. Your order number:",waBtn:"Continue on WhatsApp",
+msg:"Sending your order...",okOrd:"Order received. Your order number:",waBtn:"Continue on WhatsApp",ctT:"Questions? Talk to our pharmacist",ctD:"Message us on WhatsApp in Arabic, French or English.",ctB:"Chat on WhatsApp",pvL:"Privacy and terms",
 trT:"Track your order",trO:"Order number",trW:"Your WhatsApp number",trB:"Check status",trNF:"Order not found. Check the number and WhatsApp.",trNA:"Tracking is not available right now.",
 st_new:"Received. Our pharmacist is reviewing it.",st_quoted:"Price sent on WhatsApp. Waiting for your payment.",st_paid:"Payment confirmed. We are preparing your order.",st_ready:"Ready for collection at the pharmacy.",st_collected:"Collected.",st_cancelled:"Cancelled.",
 faqT:"Questions",
@@ -196,7 +215,7 @@ fRx:"Ordonnance",rx1:"Pas un médicament sur ordonnance",rx2:"J'enverrai la phot
 fPay:"Paiement préféré",fOk:"Mon proche accepte de partager son nom, son téléphone et son ordonnance avec Pharmacy Ghauch pour préparer cette commande.",
 warn:"Les médicaments sur ordonnance ne sont remis qu'après vérification d'une ordonnance valide par notre pharmacien. Les stupéfiants et médicaments contrôlés sont délivrés uniquement au Liban, en personne, avec l'ordonnance originale.",
 send:"Envoyer la commande sur WhatsApp",fNote:"WhatsApp s'ouvre avec votre commande prête à envoyer. Vous pouvez joindre la photo de l'ordonnance dans la conversation.",
-msg:"Envoi de votre commande...",okOrd:"Commande reçue. Votre numéro de commande :",waBtn:"Continuer sur WhatsApp",
+msg:"Envoi de votre commande...",okOrd:"Commande reçue. Votre numéro de commande :",waBtn:"Continuer sur WhatsApp",ctT:"Des questions ? Parlez à notre pharmacien",ctD:"Écrivez-nous sur WhatsApp en arabe, français ou anglais.",ctB:"Discuter sur WhatsApp",pvL:"Confidentialité et conditions",
 trT:"Suivre votre commande",trO:"Numéro de commande",trW:"Votre numéro WhatsApp",trB:"Vérifier le statut",trNF:"Commande introuvable. Vérifiez le numéro et le WhatsApp.",trNA:"Le suivi n'est pas disponible pour le moment.",
 st_new:"Reçue. Notre pharmacien l'examine.",st_quoted:"Prix envoyé sur WhatsApp. En attente de votre paiement.",st_paid:"Paiement confirmé. Nous préparons votre commande.",st_ready:"Prête à être retirée à la pharmacie.",st_collected:"Retirée.",st_cancelled:"Annulée.",
 faqT:"Questions",
@@ -227,7 +246,7 @@ fRx:"الوصفة الطبية",rx1:"ليس دواءً بوصفة",rx2:"سأرس
 fPay:"طريقة الدفع المفضلة",fOk:"يوافق قريبي على مشاركة اسمه وهاتفه ووصفته مع صيدلية غوش لتحضير هذا الطلب.",
 warn:"لا تُسلَّم الأدوية التي تتطلب وصفة إلا بعد أن يتحقق الصيدلاني من وصفة صالحة. تُصرف المخدرات والأدوية الخاضعة للرقابة في لبنان فقط وبشكل شخصي مع الوصفة الأصلية.",
 send:"أرسل الطلب عبر واتساب",fNote:"سيفتح واتساب والطلب جاهز للإرسال. يمكنك إرفاق صورة الوصفة في المحادثة.",
-msg:"جارٍ إرسال طلبك...",okOrd:"تم استلام الطلب. رقم طلبك:",waBtn:"المتابعة على واتساب",
+msg:"جارٍ إرسال طلبك...",okOrd:"تم استلام الطلب. رقم طلبك:",waBtn:"المتابعة على واتساب",ctT:"لديك أسئلة؟ تحدّث مع الصيدلاني",ctD:"راسلنا على واتساب بالعربية أو الفرنسية أو الإنكليزية.",ctB:"تحدّث على واتساب",pvL:"الخصوصية والشروط",
 trT:"تتبّع طلبك",trO:"رقم الطلب",trW:"رقم واتساب الخاص بك",trB:"تحقق من الحالة",trNF:"لم يتم العثور على الطلب. تحقق من الرقم وواتساب.",trNA:"التتبع غير متاح حالياً.",
 st_new:"تم الاستلام. الصيدلاني يراجعه.",st_quoted:"أُرسل السعر على واتساب. بانتظار الدفع.",st_paid:"تم تأكيد الدفع. نحضّر طلبك.",st_ready:"جاهز للاستلام من الصيدلية.",st_collected:"تم الاستلام.",st_cancelled:"ملغى.",
 faqT:"أسئلة",
@@ -284,6 +303,8 @@ async function submitOrder(f,v,text){
   }catch(e){ window.open(waUrl(text),"_blank"); }
 }
 
+document.getElementById("waF").href=waUrl("Hello Pharmacy Ghauch");
+document.getElementById("ctA").href=waUrl("Hello Pharmacy Ghauch");
 if(API_URL){ document.getElementById("track").style.display="block"; }
 document.getElementById("tf").addEventListener("submit",async function(ev){
   ev.preventDefault(); var f=ev.target, out=document.getElementById("tout");
