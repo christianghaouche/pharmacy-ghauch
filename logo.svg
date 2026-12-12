@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-label="Pharmacy Ghauch">
-  <rect x="4" y="4" width="88" height="88" rx="22" fill="#0f766e"/>
-  <path d="M48 20h0a6 6 0 0 1 6 6v16h16a6 6 0 0 1 6 6v0a6 6 0 0 1-6 6H54v16a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6V54H26a6 6 0 0 1-6-6v0a6 6 0 0 1 6-6h16V26a6 6 0 0 1 6-6z" fill="#fff"/>
-  <circle cx="48" cy="48" r="9" fill="#0f766e"/>
-  <text x="108" y="46" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#0f3d3a">Pharmacy</text>
-  <text x="108" y="82" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#0f766e">Ghauch</text>
-</svg>
